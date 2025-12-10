@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Again Affordable Homes</title>
+  <style>
+    :root{--accent:#d4af37;--bg:#f5f5f5;--card:#ffffff;--text:#222}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, Arial, sans-serif;background:var(--bg);color:var(--text)}
+    .logo{max-width:220px;display:block;margin:0 auto .5rem}
+    header{background:#000;color:#fff;padding:1.25rem;text-align:center}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:0.3rem 0 0;font-weight:600;opacity:.9}
+    nav{display:flex;justify-content:center;gap:1rem;margin-top:.8rem;flex-wrap:wrap}
+    nav a{color:#fff;text-decoration:none;padding:.25rem .6rem;border-radius:6px}
+    .hero{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)), url('/mnt/data/IMG_0379.jpg') center/cover no-repeat;height:48vh;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center}
+    .hero h2{font-size:2rem;margin:0}
+    .container{max-width:1100px;margin:1.25rem auto;padding:0 1rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:10px;box-shadow:0 6px 20px rgba(12,18,32,.06)}
+    .cta{display:flex;justify-content:center;margin-top:1rem}
+    .btn{background:var(--accent);color:#fff;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:700}
+
+    /* Projects gallery */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+    .projects-grid img{width:100%;height:220px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+    /* Before/after sliders */
+    .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:.75rem}
+    .ba-container{position:relative;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 6px 20px rgba(12,18,32,.06);min-height:220px}
+    .ba-container img{width:100%;height:100%;object-fit:cover;display:block}
+    .ba-overlay{position:absolute;top:0;left:0;overflow:hidden;width:50%;height:100%}
+    .ba-overlay img{width:100%;height:100%;object-fit:cover}
+    .ba-slider{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:70%;-webkit-appearance:none;appearance:none;height:4px;background:rgba(255,255,255,.6);border-radius:999px;outline:none}
+    .ba-slider::-webkit-slider-thumb{ -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid:#fff;box-shadow:0 0 0 2px rgba(15,23,42,.4)}
+    .ba-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid:#fff;box-shadow:0 0 0 2px rgba(15,23,42,.4)}
+    .ba-label{position:absolute;top:10px;padding:.25rem .6rem;font-size:.75rem;border-radius:999px;background:rgba(15,23,42,.75);color:#fff}
+    .ba-label.before{left:10px}
+    .ba-label.after{right:10px}
+
+    /* Renovation journey grid */
+    .reno-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.75rem}
+    .reno-grid img{width:100%;height:190px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:20}
+    .modal.open{display:flex}
+    .modal-content{background:#fff;padding:0;border-radius:8px;max-width:1000px;width:100%;max-height:90vh;overflow:auto;position:relative}
+    .modal-content img{width:100%;height:auto;display:block;border-radius:8px 8px 0 0}
+    .modal-close{position:absolute;right:1rem;top:1rem;background:#111;color:#fff;border:none;padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+
+    footer{background:#0f172a;color:#fff;text-align:center;padding:1rem;margin-top:2rem}
+
+    /* Responsive */
+    @media (max-width:600px){.hero{height:36vh}.hero h2{font-size:1.25rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src='/mnt/data/A_logo_for_"New_Again_Affordable_Homes"_features_g.png' alt="New Again Affordable Homes logo" />
+    <h1>New Again Affordable Homes</h1>
+    <p>Colorado Springs Remodels • Military-Friendly • Move-In Ready</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#videos">Before &amp; During</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Remodeled, Upgraded, and Ready for Our Military Community</h2>
+    <div style="margin-top:.8rem"><a class="btn" href="#projects">See Current Projects</a></div>
+  </section>
+
+  <main class="container" id="home">
+    <section>
+      <h2>Why Choose New Again?</h2>
+      <div class="cards" style="margin-top:.75rem">
+        <div class="card"><h3>Full Remodels</h3><p>We modernize homes with durable finishes and layouts built for Colorado living — kitchens, baths, flooring, and energy upgrades.</p></div>
+        <div class="card"><h3>Military-Focused</h3><p>VA-experienced, relocation-friendly, and flexible closing windows to serve active and veteran buyers.</p></div>
+        <div class="card"><h3>Affordable Pricing</h3><p>Our process reduces waste & cost — we pass savings to buyers without cutting quality.</p></div>
+      </div>
+    </section>
+
+    <section id="projects" style="margin-top:1.5rem">
+      <h2>Current Projects</h2>
+      <p>Browse recently completed and in-progress homes. Click any image to enlarge, or slide the handles below to compare before and after.</p>
+
+      <!-- Standard gallery using AFTER photos -->
+      <div class="projects-grid" style="margin-top:.75rem">
+        <img src="/mnt/data/IMG_0379.jpg" alt="After front exterior 1" data-full="/mnt/data/IMG_0379.jpg" />
+        <img src="/mnt/data/IMG_0380.jpg" alt="After front exterior 2" data-full="/mnt/data/IMG_0380.jpg" />
+        <img src="/mnt/data/IMG_0382.jpg" alt="After kitchen remodel" data-full="/mnt/data/IMG_0382.jpg" />
+        <img src="/mnt/data/IMG_0467.PNG" alt="After bathroom remodel" data-full="/mnt/data/IMG_0467.PNG" />
+        <img src="/mnt/data/IMG_0469.PNG" alt="After living/dining space" data-full="/mnt/data/IMG_0469.PNG" />
+        <img src="/mnt/data/IMG_0472.PNG" alt="After stairs and railing" data-full="/mnt/data/IMG_0472.PNG" />
+              <img src="/mnt/data/IMG_0473.PNG" alt="After primary bedroom" data-full="/mnt/data/IMG_0473.PNG" />
+        <img src="/mnt/data/IMG_0474.PNG" alt="After secondary bedroom" data-full="/mnt/data/IMG_0474.PNG" />
+        <img src="/mnt/data/IMG_0475.PNG" alt="After fireplace room" data-full="/mnt/data/IMG_0475.PNG" />
+        <img src="/mnt/data/IMG_0476.PNG" alt="After bathroom hallway view" data-full="/mnt/data/IMG_0476.PNG" />
+        <img src="/mnt/data/IMG_0478.PNG" alt="After bedroom alternate angle" data-full="/mnt/data/IMG_0478.PNG" />
+      </div>
+
+      <!-- Before/After sliders with real BEFORE shots -->
+      <h3 style="margin-top:1.5rem">Before &amp; After Comparisons</h3>
+      <p>Drag the slider to see the transformation from original condition to fully remodeled.</p>
+
+      <div class="ba-grid">
+        <!-- Exterior front -->
+        <div class="ba-container" data-project="exterior-front">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0447.JPG" alt="Before exterior front" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0379.jpg" alt="After exterior remodeled" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <!-- Kitchen angle 1 -->
+        <div class="ba-container" data-project="kitchen-1">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0034.jpg" alt="Before kitchen angle 1" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0382.jpg" alt="After kitchen angle 1" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <!-- Kitchen angle 2 -->
+        <div class="ba-container" data-project="kitchen-2">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0035.jpg" alt="Before kitchen angle 2" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0383.jpg" alt="After kitchen angle 2" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <!-- Bathroom -->
+        <div class="ba-container" data-project="bathroom">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0458.JPG" alt="Before bathroom" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0467.PNG" alt="After bathroom remodel" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <!-- Living / dining space -->
+        <div class="ba-container" data-project="living">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0452.JPG" alt="Before living and dining" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0469.PNG" alt="After living and dining" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <!-- Stairs / railing -->
+        <div class="ba-container" data-project="stairs">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <img src="/mnt/data/IMG_0448.JPG" alt="Before open stairs" />
+          <div class="ba-overlay">
+            <img src="/mnt/data/IMG_0472.PNG" alt="After stairs with new railing" />
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" />
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" style="margin-top:1.5rem">
+      <h2>Renovation Journey – Before &amp; During</h2>
+      <p>These photos show how far each home comes — from worn-out and tired to clean, bright, and move-in ready.</p>
+      <div class="reno-grid">
+        <!-- before/during images -->
+        <img src="/mnt/data/IMG_0036.jpg" alt="Old kitchen cabinetry" />
+        <img src="/mnt/data/IMG_0445.JPG" alt="Kitchen demolition in progress" />
+        <img src="/mnt/data/IMG_0442.JPG" alt="Bathroom before remodel" />
+        <img src="/mnt/data/IMG_0443.JPG" alt="Bedroom before remodel turquoise walls" />
+        <img src="/mnt/data/IMG_0444.JPG" alt="Bedroom before remodel neutral walls" />
+        <img src="/mnt/data/IMG_0458.JPG" alt="Bathroom before close-up" />
+        <img src="/mnt/data/IMG_0459.JPG" alt="Bedroom before flooring" />
+        <img src="/mnt/data/IMG_0460.JPG" alt="Closet before new shelving" />
+        <img src="/mnt/data/IMG_0461.JPG" alt="Closet with ceiling damage" />
+        <img src="/mnt/data/IMG_0462.JPG" alt="Bedroom before repair" />
+        <img src="/mnt/data/IMG_0463.JPG" alt="Bedroom with demo in progress" />
+        <img src="/mnt/data/IMG_0451.JPG" alt="Bedroom with original carpet" />
+        <img src="/mnt/data/IMG_0453.JPG" alt="Living space before updates" />
+        <img src="/mnt/data/IMG_0455.JPG" alt="Bedroom with curtains before update" />
+        <img src="/mnt/data/IMG_0456.JPG" alt="Bedroom closet before update" />
+        <img src="/mnt/data/IMG_0457.JPG" alt="Room with fireplace before remodel" />
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <p><strong>Want to see live walkthroughs?</strong> We can embed video tours of each home here so out-of-state and active-duty buyers can experience the space before they arrive in Colorado Springs.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1.5rem">
+      <h2>Get In Touch</h2>
+      <p>Interested in a remodeled home or want to be notified when new properties hit the market? Contact us.</p>
+      <div class="card" style="text-align:center">
+        <p><strong>Email:</strong> info@newagainhomes.com</p>
+        <p><strong>Phone:</strong> (555) 555-5555</p>
+        <p style="margin-top:.5rem">We also provide VA loan resources and fast turnarounds for relocating military families.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image modal for larger preview -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">Close</button>
+      <img id="modalImg" src="" alt="Expanded project image" />
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 New Again Affordable Homes • Colorado Springs, CO</p>
+  </footer>
+
+  <script>
+    // Simple image modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalClose = document.getElementById('modalClose');
+    document.querySelectorAll('.projects-grid img, .reno-grid img').forEach(img=>{
+      img.addEventListener('click',()=>{
+        modalImg.src = img.dataset.full || img.src;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    modalClose.addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');});
+    modal.addEventListener('click',(e)=>{if(e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}});
+
+    // Before/after slider logic
+    document.querySelectorAll('.ba-container').forEach(container=>{
+      const overlay = container.querySelector('.ba-overlay');
+      const slider = container.querySelector('.ba-slider');
+      const updateOverlay = (val)=>{overlay.style.width = val + '%';};
+      updateOverlay(slider.value);
+      slider.addEventListener('input', e=>{updateOverlay(e.target.value);});
+    });
+  </script>
+</body>
+</html>
